@@ -132,7 +132,9 @@ You can set following values in `setRandomizationOption(RandomizationOption)` me
 | FROM_LIST |  To shuffle liveness actions randomly which are provided in the list   |
 | FROM_GIVEN_NUMBER | To shuffle randomly picked number of liveness actions provided in `setNumOfActionsToRandomize(int)` method |
 
-If you set `FROM_GIVEN_NUMBER`, liveness actions passed in `setLivenessActions()` method will be ignored. The SDK will pick N number of liveness actions in random order, where N is the integer passed in `setNumOfActionsToRandomize(int)`.
+If you set `FROM_GIVEN_NUMBER`, liveness actions passed in `setLivenessActions()` method will be ignored. The SDK will pick N number of liveness actions in random order, 
+</br>where N is the integer passed in `setNumOfActionsToRandomize(int)` and
+N must be greater than 0 and less than or equals to `AutoSelfie.getTotalLivenessActions()`.
 
 ## Examples
 Following are some examples of different configurations for different scenarios-
