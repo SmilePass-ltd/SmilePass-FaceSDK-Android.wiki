@@ -25,7 +25,7 @@ and override following method-
 if `isValidated` is `false`, your API key validation is failed and details can be read from second argument `params` of this callback.
 ***
 
-## Start Camera
+## Detect face and capture image
 
 ### Step 1. Configure required options
 Face SDK has configuration builder in which you can set required parameters as follows-
@@ -60,7 +60,25 @@ new AutoSelfie.CameraBuilder(context)
          .setConfiguration(getConfiguration())
          .build();
 ```
-
+### Step 3. Get bitmap image
+After capturing image from auto selfie camera, you will get result in `onActivityResult()` method.
+The bitmap image can be taken as follows-
+```java
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (resultCode == RESULT_OK) {
+        if (requestCode == CameraActivity.RQ_CAPTURE_IMAGE) {
+            try {
+                Bitmap bitmap = BitmapFactory.decodeStream(context
+                      .openFileInput(data.getStringExtra(AutoSelfie.FILE_NAME)));
+             } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+             }
+        }
+    }
+}
+```
 
 ## Configurations
 
@@ -115,3 +133,54 @@ You can set following values in `setRandomizationOption(RandomizationOption)` me
 | FROM_GIVEN_NUMBER | To shuffle randomly picked number of liveness actions provided in `setNumOfActionsToRandomize(int)` method |
 
 If you set `FROM_GIVEN_NUMBER`, liveness actions passed in `setLivenessActions()` method will be ignored. The SDK will pick N number of liveness actions in random order, where N is the integer passed in `setNumOfActionsToRandomize(int)`.
+
+## Examples
+Following are some examples of different configurations for different scenarios-
+
+1. If you don't need any liveness, use the following configuration-
+```java
+Configuration.Builder configBuilder = new Configuration.Builder()
+        .setCameraFacing(CameraFacing.FRONT)
+        .setLivenessActions(livenessActions)
+        .setStrictnessMode(StrictnessMode.LENIENT)
+        .showInstructionPopup(true);
+```
+
+2. If you want blink then smile, use following configuration-
+```java
+Set<LivenessAction> livenessActions = new HashSet<>();
+livenessActions.add(LivenessAction.BLINK);
+livenessActions.add(LivenessAction.SMILE);
+
+Configuration.Builder configBuilder = new Configuration.Builder()
+        .setCameraFacing(CameraFacing.FRONT)
+        .setLivenessActions(livenessActions)
+        .setStrictnessMode(StrictnessMode.LENIENT)
+        .setRandomizationOption(RandomizationOption.DONT_RANDOMIZE) //optional
+        .showInstructionPopup(true);
+```
+
+3. If you want left wink, smile and right wink in randomly shuffled order, use following configuration-
+```java
+Set<LivenessAction> livenessActions = new HashSet<>();
+livenessActions.add(LivenessAction.LEFT_WINK);
+livenessActions.add(LivenessAction.SMILE_ONLY);
+livenessActions.add(LivenessAction.RIGHT_WINK);
+
+Configuration.Builder configBuilder = new Configuration.Builder()
+        .setCameraFacing(CameraFacing.FRONT)
+        .setLivenessActions(livenessActions)
+        .setStrictnessMode(StrictnessMode.LENIENT)
+        .setRandomizationOption(RandomizationOption.FROM_LIST) // important
+        .showInstructionPopup(true);
+```
+
+4. If you want any three randomly picked liveness actions out of 4, use following configuration-
+```java
+Configuration.Builder configBuilder = new Configuration.Builder()
+        .setCameraFacing(CameraFacing.FRONT)
+        .setStrictnessMode(StrictnessMode.LENIENT)
+        .setRandomizationOption(RandomizationOption.FROM_GIVEN_NUMBER) // important
+        .setNumOfActionsToRandomize(3) // specify number here
+        .showInstructionPopup(true);
+```
