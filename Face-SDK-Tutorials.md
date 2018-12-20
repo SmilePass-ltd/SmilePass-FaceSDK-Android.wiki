@@ -11,7 +11,7 @@ Initialize Face SDK with a valid API Key by calling following method-
 ```java
 AutoSelfie.init("{{API_KEY}}", this);
 ```
-Your API key will be validated and result will be sent in the callback.
+Your API key will be validated and the result will be sent in the callback.
 
 ### Step 2. Implement validation callback
 The second argument of `init()` method is callback listener. Implement `OnApiKeyValidatedListener`
@@ -24,3 +24,94 @@ and override following method-
 ```
 if `isValidated` is `false`, your API key validation is failed and details can be read from second argument `params` of this callback.
 ***
+
+## Start Camera
+
+### Step 1. Configure required options
+Face SDK has configuration builder in which you can set required parameters as follows-
+```java
+private Configuration getConfiguration() {
+        Set<LivenessAction> livenessActions = new HashSet<>();
+        livenessActions.add(LivenessAction.BLINK);
+        livenessActions.add(LivenessAction.SMILE);
+
+        Configuration.Builder configBuilder = new Configuration.Builder()
+                .setCameraFacing(CameraFacing.FRONT)
+                .setLivenessActions(livenessActions)
+                .setStrictnessMode(StrictnessMode.LENIENT)
+                .showInstructionPopup(true)
+                .setRandomizationOption(RandomizationOption.DONT_RANDOMIZE)
+                .setNumOfActionsToRandomize(2);
+
+        Configuration configuration = null;
+        try {
+            configuration = configBuilder.build();
+        } catch (ClientException e) {
+            e.printStackTrace();
+        }
+        return configuration;
+    }
+```
+
+### Step 2. Start Camera
+Set configuration object in `CameraBuilder` and start camera by calling `build()` method as follows-
+```java
+new AutoSelfie.CameraBuilder(context)
+         .setConfiguration(getConfiguration())
+         .build();
+```
+
+
+## Configurations
+
+Face SDK can be customized according to the need of different requirements. Camera experience can be configured with following options-
+
+### Camera Facing
+Following options can be used in `setCameraFacing(CameraFacing)` method-
+
+| CameraFacing   |      Description      |
+|----------|-------------|
+| FRONT |  To open front camera of the device(default) |
+| BACK |    To open back camera of the device   |
+
+### Liveness Actions
+You can specify which types of liveness action(s) you want from your users. Use
+`setLivenessActions(Set<LivenessAction>) ` method and pass set of liveness actions in parameter.
+There are following liveness actions in `LivenessAction` enum.
+
+| LivenessActions   |      Description      |
+|----------|-------------|
+| NONE |  If you do not need any liveness action |
+| SMILE |    Detects smile gesture   |
+| BLINK |    Detects blink gesture |
+| LEFT_WINK |    Detects wink action of left eye   |
+| RIGHT_WINK |    Detects wink action of right eye   |
+
+This method is dependent on `setRandomizationOption(RandomizationOption)` method. RandomizationOption is described later in this document.
+
+### Strictness Mode
+| StrictnessMode   |      Description      |
+|----------|-------------|
+| LENIENT |  To detect liveness actions quickly(default) |
+| STRICT |    To detect liveness actions with more effort   |
+
+
+### Instructions Popup
+You can set following values in `showInstructionPopup(boolean)` method-
+
+| Value   |      Description      |
+|----------|-------------|
+| `true` |  To show instructions popup to user before starting camera(default) |
+| `false` |  To disable instructions popup   |
+
+
+### Randomization Option
+You can set following values in `setRandomizationOption(RandomizationOption)` method-
+
+| RandomizationOption   |      Description      |
+|----------|-------------|
+| DONT_RANDOMIZE |  To show liveness actions in the same order as provided(default) |
+| FROM_LIST |  To shuffle liveness actions randomly which are provided in the list   |
+| FROM_GIVEN_NUMBER | To shuffle randomly picked number of liveness actions provided in `setNumOfActionsToRandomize(int)` method |
+
+If you set `FROM_GIVEN_NUMBER`, liveness actions passed in `setLivenessActions()` method will be ignored. The SDK will pick N number of liveness actions in random order, where N is the integer passed in `setNumOfActionsToRandomize(int)`.
