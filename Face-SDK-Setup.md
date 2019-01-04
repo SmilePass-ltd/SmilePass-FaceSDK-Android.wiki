@@ -22,6 +22,14 @@ implementation 'com.smilepass.mobilesdk:facesdk:{latest-version}'
 The latest version can be found at the top of this file.
 You can find all versions directly from [Bintray](https://bintray.com/smilepass-ltd/maven/com.smilepass.mobilesdk%3Afacesdk).
 
+If gradle is unable to resolve library, please add repositories section in build.gradle-
+```gradle
+repositories {
+    maven {
+        url  "https://dl.bintray.com/smilepass-ltd/maven"
+    }
+}
+```
 ### Step 2. Add permission
 Add `android.permission.INTERNET` permission in your application's `AndroidManifest.xml`.
 
