@@ -13,6 +13,12 @@ AutoSelfie.init("{{API_KEY}}", this);
 ```
 Your API key will be validated and the result will be sent in the callback.
 
+If you want to set server base URL of different environment i.e. dev server during development time, you can pass it in second argument as follows:
+```java
+AutoSelfie.init("{{API_KEY}}", "{{SERVER_URL}}", this);
+```
+The default server URL is the production URL.
+
 ### Step 2. Implement validation callback
 The second argument of `init()` method is callback listener. Implement `OnApiKeyValidatedListener`
 and override following method-
