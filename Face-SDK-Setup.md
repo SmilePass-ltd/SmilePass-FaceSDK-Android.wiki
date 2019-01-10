@@ -8,7 +8,7 @@ This guide is a quick start to add SmilePass Face SDK to an Android app. Android
 
 ### SmilePass API key
 Your application needs an API key to access the features of SmilePass Face SDK. You can use it with any of your applications that use SmilePass Mobile SDKs and Cloud APIs. It supports an unlimited number of users.
-To get API KEY, [Contact SmilePass](https://smile-pass.com/contact).
+To get an API key, [Contact SmilePass](https://smile-pass.com/contact).
 
 
 ## Add Face SDK to your app
@@ -44,7 +44,7 @@ Add following meta-data tag inside `<application></application>` tag of your app
 ***
 You are all set to use face detection and liveness features of the SmilePass Face SDK. 
 
-For the detailed information on how to configure different options in
+For detailed information on how to configure different options in the
 SmilePass Face SDK, read [SmilePass Tutorial](https://github.com/SmilePass-ltd/SmilePass-FaceSDK-Android/wiki/Face-SDK-Tutorials).
 
 If you face any problem in integrating SmilePass Face SDK in your app, read [Troubleshooting](https://github.com/SmilePass-ltd/SmilePass-FaceSDK-Android/wiki/Troubleshooting).

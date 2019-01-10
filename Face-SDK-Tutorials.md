@@ -21,20 +21,20 @@ The default server URL is the production URL.
 
 ### Step 2. Implement validation callback
 The second argument of `init()` method is callback listener. Implement `OnApiKeyValidatedListener`
-and override following method-
+and override the following method-
 ```java
 @Override
     public void onApiKeyValidated(boolean isValidated, String params) {
         // your code here
     }
 ```
-if `isValidated` is `false`, your API key validation is failed and details can be read from second argument `params` of this callback.
+if `isValidated` is `false`, your API key validation has failed and details can be read from second argument `params` of this callback.
 ***
 
 ## Detect face and capture image
 
 ### Step 1. Configure required options
-Face SDK has configuration builder in which you can set required parameters as follows-
+Face SDK has a configuration builder in which you can set required parameters as follows-
 ```java
 private Configuration getConfiguration() {
         Set<LivenessAction> livenessActions = new HashSet<>();
@@ -67,7 +67,7 @@ new AutoSelfie.CameraBuilder(context)
          .build();
 ```
 ### Step 3. Get bitmap image
-After capturing image from auto selfie camera, you will get result in `onActivityResult()` method.
+After capturing an image from auto selfie camera, you will get a result in `onActivityResult()` method.
 The bitmap image can be taken as follows-
 ```java
 @Override
@@ -88,7 +88,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Configurations
 
-Face SDK can be customized according to the need of different requirements. Camera experience can be configured with following options-
+Face SDK can be customized according to the needs of different requirements. The camera experience can be configured with the following options-
 
 ### Camera Facing
 Following options can be used in `setCameraFacing(CameraFacing)` method-
@@ -100,7 +100,7 @@ Following options can be used in `setCameraFacing(CameraFacing)` method-
 
 ### Liveness Actions
 You can specify which types of liveness action(s) you want from your users. Use
-`setLivenessActions(Set<LivenessAction>) ` method and pass set of liveness actions in parameter.
+`setLivenessActions(Set<LivenessAction>) ` method and pass a set of liveness actions in parameter.
 There are following liveness actions in `LivenessAction` enum.
 
 | LivenessActions   |      Description      |
@@ -117,11 +117,11 @@ This method is dependent on `setRandomizationOption(RandomizationOption)` method
 | StrictnessMode   |      Description      |
 |----------|-------------|
 | LENIENT |  To detect liveness actions quickly(default) |
-| STRICT |    To detect liveness actions with more effort   |
+| STRICT |    To detect liveness actions with more accuracy   |
 
 
 ### Instructions Popup
-You can set following values in `showInstructionPopup(boolean)` method-
+You can set the following values in `showInstructionPopup(boolean)` method-
 
 | Value   |      Description      |
 |----------|-------------|
@@ -130,7 +130,7 @@ You can set following values in `showInstructionPopup(boolean)` method-
 
 
 ### Randomization Option
-You can set following values in `setRandomizationOption(RandomizationOption)` method-
+You can set the following values in `setRandomizationOption(RandomizationOption)` method-
 
 | RandomizationOption   |      Description      |
 |----------|-------------|
@@ -154,7 +154,7 @@ Configuration.Builder configBuilder = new Configuration.Builder()
         .showInstructionPopup(true);
 ```
 
-2. If you want blink then smile, use following configuration-
+2. If you want blink then smile, use the following configuration-
 ```java
 Set<LivenessAction> livenessActions = new HashSet<>();
 livenessActions.add(LivenessAction.BLINK);
@@ -168,7 +168,7 @@ Configuration.Builder configBuilder = new Configuration.Builder()
         .showInstructionPopup(true);
 ```
 
-3. If you want left wink, smile and right wink in randomly shuffled order, use following configuration-
+3. If you want left wink, smile and right wink in randomly shuffled order, use the following configuration-
 ```java
 Set<LivenessAction> livenessActions = new HashSet<>();
 livenessActions.add(LivenessAction.LEFT_WINK);
@@ -183,7 +183,7 @@ Configuration.Builder configBuilder = new Configuration.Builder()
         .showInstructionPopup(true);
 ```
 
-4. If you want any three randomly picked liveness actions out of 4, use following configuration-
+4. If you want any three randomly picked liveness actions out of 4, use the following configuration-
 ```java
 Configuration.Builder configBuilder = new Configuration.Builder()
         .setCameraFacing(CameraFacing.FRONT)
