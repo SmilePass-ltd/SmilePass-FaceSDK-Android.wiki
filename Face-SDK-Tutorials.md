@@ -12,12 +12,22 @@ Initialize Face SDK with a valid API Key by calling following method-
 AutoSelfie.init("{{API_KEY}}", this);
 ```
 Your API key will be validated and the result will be sent in the callback.
+The default server URL is the production URL.
 
-If you want to set server base URL of different environment i.e. dev server during development time, you can pass it in second argument as follows:
+If you want to set server base URL of different environment i.e. demo server during development time, you can pass it in second argument as follows:
 ```java
 AutoSelfie.init("{{API_KEY}}", "{{SERVER_URL}}", this);
 ```
-The default server URL is the production URL.
+
+For example, to use our demo server, you can initialize the SDK as follows-
+```java
+AutoSelfie.init("{{API_KEY}}", "https://api-demo.smile-pass.com", this);
+```
+Where,
+https://api-demo.smile-pass.com
+is the SmilePass demo server URL.
+
+To get API Key of demo server, contact [SmilePass](https://smile-pass.com/contact).
 
 ### Step 2. Implement validation callback
 The second argument of `init()` method is callback listener. Implement `OnApiKeyValidatedListener`
